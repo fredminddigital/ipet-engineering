@@ -1,101 +1,80 @@
 "use client"
 
-import type React from "react"
-
 import { useState } from "react"
 import HeroSection from "@/components/hero-section"
 import { Button } from "@/components/ui/button"
-import { Mail, Phone, MapPin, Clock } from "lucide-react"
+import { Mail, Phone, MapPin, Clock, Send } from "lucide-react"
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    subject: "",
-    message: "",
-  })
-
   const [submitted, setSubmitted] = useState(false)
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Here you would typically send the form data to your backend
-    console.log("Form submitted:", formData)
+  // Optional: still keep local state for better UX (clearing fields, success message)
+  const handleSuccess = () => {
     setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        company: "",
-        subject: "",
-        message: "",
-      })
-    }, 3000)
+    setTimeout(() => setSubmitted(false), 5000)
   }
 
   const contactInfo = [
     {
       icon: Mail,
       title: "Email",
-      value: "info@ipetsengineering.com",
-      link: "mailto:info@ipetsengineering.com",
+      value: "Info@ipets-engineering.com",
+      link: "mailto:Info@ipets-engineering.com",
     },
     {
       icon: Phone,
       title: "Phone",
-      value: "+234 (0) 1 234 5678",
-      link: "tel:+2341234567",
+      value: "+234 803 530 2591",
+      link: "tel:+2348035302591",
     },
     {
       icon: MapPin,
       title: "Address",
-      value: "Lagos, Nigeria",
-      link: "#",
+      value: "21 Ookshore Gallery Castle Rock Road, Osapa, 140/141 Lekki–Epe Expressway, Lagos",
+      link: "https://maps.google.com/?q=21+Ookshore+Gallery+Castle+Rock+Road+Osapa+Lagos",
     },
     {
       icon: Clock,
       title: "Business Hours",
-      value: "Mon - Fri: 9:00 AM - 5:00 PM",
+      value: "Monday – Friday: 8:00 AM – 5:00 PM",
       link: "#",
     },
   ]
 
   return (
     <>
-      {/* Hero Section */}
       <HeroSection
         title="Contact Us"
-        subtitle="Get in touch with our team to discuss your project needs"
+        subtitle="We're here to help bring your engineering vision to life"
         backgroundImage="/industrial-engineering-facility-oil-gas.jpg"
       />
 
-      {/* Contact Information */}
+      {/* Contact Info Cards */}
       <section className="py-16 md:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-            {contactInfo.map((info, index) => {
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Get in Touch</h2>
+            <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
+              Reach out to us for inquiries, project discussions, or partnership opportunities
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {contactInfo.map((info, i) => {
               const Icon = info.icon
               return (
                 <a
-                  key={index}
+                  key={i}
                   href={info.link}
-                  className="p-6 bg-muted-light rounded-lg border border-border hover:border-primary transition-colors text-center"
+                  target={info.link.startsWith("http") ? "_blank" : undefined}
+                  rel={info.link.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="group block p-8 bg-card rounded-2xl border border-border hover:border-primary hover:shadow-xl transition-all text-center"
                 >
-                  <Icon className="text-primary mx-auto mb-4" size={32} />
-                  <h3 className="text-lg font-bold mb-2">{info.title}</h3>
-                  <p className="text-foreground/70">{info.value}</p>
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-5 group-hover:bg-primary transition-colors">
+                    <Icon className="w-8 h-8 text-primary group-hover:text-white transition-colors" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3">{info.title}</h3>
+                  <p className="text-foreground/80 leading-relaxed break-words">{info.value}</p>
                 </a>
               )
             })}
@@ -103,136 +82,115 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact Form Section */}
-      <section className="py-16 md:py-24 bg-muted-light">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Contact Form – LIVE WITH YOUR FORMSPREE ENDPOINT */}
+      <section className="py-16 md:py-24 bg-muted/30">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Send us a Message</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Send Us a Message</h2>
             <p className="text-lg text-foreground/70">
-              Fill out the form below and we'll get back to you as soon as possible
+              Fill out the form below and our team will respond within 24 hours
             </p>
           </div>
 
-          <div className="bg-background p-8 md:p-12 rounded-lg border border-border">
+          <div className="bg-background rounded-3xl shadow-xl border border-border overflow-hidden">
             {submitted ? (
-              <div className="text-center py-12">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
-                  <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
+              <div className="p-16 text-center">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
+                  <Send className="w-10 h-10 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold mb-2">Thank You!</h3>
-                <p className="text-foreground/70">We've received your message and will be in touch shortly.</p>
+                <h3 className="text-3xl font-bold mb-3">Message Sent Successfully!</h3>
+                <p className="text-foreground/70 text-lg">
+                  Thank you for contacting us. We will get back to you very soon.
+                </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form
+                action="https://formspree.io/f/meoylklg"
+                method="POST"
+                className="p-8 md:p-12 lg:p-16 space-y-8"
+                onSubmit={handleSuccess} // shows success message
+              >
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-semibold mb-2">
-                      Full Name *
-                    </label>
+                    <label className="block text-sm font-semibold mb-2">Full Name *</label>
                     <input
                       type="text"
-                      id="name"
                       name="name"
-                      value={formData.name}
-                      onChange={handleChange}
                       required
-                      className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors"
-                      placeholder="Your name"
+                      className="w-full px-5 py-4 rounded-xl border border-border focus:border-primary focus:outline-none transition"
+                      placeholder="John Doe"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-semibold mb-2">
-                      Email Address *
-                    </label>
+                    <label className="block text-sm font-semibold mb-2">Email Address *</label>
                     <input
                       type="email"
-                      id="email"
                       name="email"
-                      value={formData.email}
-                      onChange={handleChange}
                       required
-                      className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors"
-                      placeholder="your@email.com"
+                      className="w-full px-5 py-4 rounded-xl border border-border focus:border-primary focus:outline-none transition"
+                      placeholder="john@example.com"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-semibold mb-2">
-                      Phone Number
-                    </label>
+                    <label className="block text-sm font-semibold mb-2">Phone Number</label>
                     <input
                       type="tel"
-                      id="phone"
                       name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors"
-                      placeholder="+234 (0) 1 234 5678"
+                      className="w-full px-5 py-4 rounded-xl border border-border focus:border-primary focus:outline-none transition"
+                      placeholder="+234 803 530 2591"
                     />
                   </div>
                   <div>
-                    <label htmlFor="company" className="block text-sm font-semibold mb-2">
-                      Company Name
-                    </label>
+                    <label className="block text-sm font-semibold mb-2">Company</label>
                     <input
                       type="text"
-                      id="company"
                       name="company"
-                      value={formData.company}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors"
-                      placeholder="Your company"
+                      className="w-full px-5 py-4 rounded-xl border border-border focus:border-primary focus:outline-none transition"
+                      placeholder="Your Company Ltd"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-semibold mb-2">
-                    Subject *
-                  </label>
+                  <label className="block text-sm font-semibold mb-2">Subject *</label>
                   <select
-                    id="subject"
                     name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
                     required
-                    className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors"
+                    className="w-full px-5 py-4 rounded-xl border border-border focus:border-primary focus:outline-none transition"
                   >
-                    <option value="">Select a subject</option>
-                    <option value="project-inquiry">Project Inquiry</option>
-                    <option value="engineering-services">Engineering Services</option>
-                    <option value="project-management">Project Management</option>
-                    <option value="construction">Construction & Installation</option>
-                    <option value="maintenance">Maintenance Services</option>
-                    <option value="other">Other</option>
+                    <option value="">Choose a subject</option>
+                    <option value="Project Inquiry">Project Inquiry</option>
+                    <option value="Engineering Services">Engineering Services</option>
+                    <option value="Modular Fabrication">Modular Fabrication</option>
+                    <option value="Maintenance">Maintenance & Operations</option>
+                    <option value="Partnership">Partnership Opportunity</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-semibold mb-2">
-                    Message *
-                  </label>
+                  <label className="block text-sm font-semibold mb-2">Message *</label>
                   <textarea
-                    id="message"
                     name="message"
-                    value={formData.message}
-                    onChange={handleChange}
                     required
                     rows={6}
-                    className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:border-primary transition-colors resize-none"
+                    className="w-full px-5 py-4 rounded-xl border border-border focus:border-primary focus:outline-none transition resize-none"
                     placeholder="Tell us about your project..."
                   />
                 </div>
 
-                <div className="flex items-center gap-4">
-                  <Button type="submit" size="lg" className="bg-primary hover:bg-primary-dark text-white">
+                <div className="text-center">
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="bg-primary hover:bg-primary/90 text-white font-bold px-12 py-7 text-lg rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all"
+                  >
                     Send Message
+                    <Send className="ml-3 w-5 h-5" />
                   </Button>
-                  <p className="text-sm text-foreground/60">* Required fields</p>
                 </div>
               </form>
             )}
@@ -240,49 +198,22 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map Section */}
+      {/* Google Map */}
       <section className="py-16 md:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Find Us</h2>
-          <div className="w-full h-96 bg-muted-light rounded-lg border border-border flex items-center justify-center">
-            <p className="text-foreground/60">Map integration coming soon</p>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-16 md:py-24 bg-muted-light">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Frequently Asked Questions</h2>
-
-          <div className="space-y-6">
-            {[
-              {
-                question: "What services does Ipets Engineering provide?",
-                answer:
-                  "We provide comprehensive engineering services including design, project management, construction, installation, commissioning, procurement, and maintenance services across oil & gas, construction, and industrial sectors.",
-              },
-              {
-                question: "How long does a typical project take?",
-                answer:
-                  "Project duration varies depending on scope and complexity. We work with clients to develop realistic timelines and maintain regular communication throughout the project lifecycle.",
-              },
-              {
-                question: "Do you provide maintenance services?",
-                answer:
-                  "Yes, we offer comprehensive operation and maintenance services to keep your facilities running efficiently. We provide both preventive and corrective maintenance.",
-              },
-              {
-                question: "What industries do you serve?",
-                answer:
-                  "We serve oil & gas, power generation, manufacturing, infrastructure, water & utilities, and environmental sectors with specialized expertise in each.",
-              },
-            ].map((faq, index) => (
-              <div key={index} className="bg-background p-6 rounded-lg border border-border">
-                <h3 className="text-lg font-bold mb-3 text-primary">{faq.question}</h3>
-                <p className="text-foreground/80">{faq.answer}</p>
-              </div>
-            ))}
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Our Location</h2>
+          <div className="w-full h-96 md:h-[600px] rounded-2xl overflow-hidden shadow-2xl border border-border">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.693573947149!2d3.535276614766964!3d6.432527995342346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103bf4c4f3e3b4b7%3A0x8f8e8f8e8f8e8f8e!2sOsapa%20London!5e0!3m2!1sen!2sng!4v1680000000000"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="IPETS Engineering Location"
+              className="grayscale hover:grayscale-0 transition-all duration-500"
+            />
           </div>
         </div>
       </section>
