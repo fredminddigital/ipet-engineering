@@ -9,6 +9,9 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
 
+  const mobileItemClasses =
+    "w-full text-left px-4 py-2 text-sm font-medium text-foreground hover:bg-muted-light rounded transition-colors flex items-center justify-between"
+
   const navItems = [
     { label: "Home", href: "/" },
     { label: "Who We Are", href: "/who-we-are" },
@@ -95,32 +98,53 @@ export default function Navigation() {
           <div className="md:hidden pb-4 space-y-2">
             {navItems.map((item) => (
               <div key={item.href}>
-                <button
-                  onClick={() => setOpenDropdown(openDropdown === item.href ? null : item.href)}
-                  className="w-full text-left px-4 py-2 text-sm font-medium text-foreground hover:bg-muted-light rounded transition-colors flex items-center justify-between"
-                >
-                  {item.label}
-                  {item.submenu && (
-                    <ChevronDown
-                      size={16}
-                      className={`transform transition-transform ${openDropdown === item.href ? "rotate-180" : ""}`}
-                    />
-                  )}
-                </button>
-
-                {item.submenu && openDropdown === item.href && (
-                  <div className="bg-muted-light rounded">
-                    {item.submenu.map((subitem) => (
+                {!item.submenu ? (
+                  <Link
+                    href={item.href}
+                    className={mobileItemClasses}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <>
+                    <div className="flex items-stretch gap-2">
                       <Link
-                        key={subitem.href}
-                        href={subitem.href}
-                        className="block px-8 py-2 text-sm text-foreground hover:text-primary transition-colors"
+                        href={item.href}
+                        className={`${mobileItemClasses} flex-1`}
                         onClick={() => setIsOpen(false)}
                       >
-                        {subitem.label}
+                        {item.label}
                       </Link>
-                    ))}
-                  </div>
+                      <button
+                        type="button"
+                        onClick={() => setOpenDropdown(openDropdown === item.href ? null : item.href)}
+                        className="px-3 py-2 text-foreground hover:bg-muted-light rounded transition-colors"
+                        aria-expanded={openDropdown === item.href}
+                        aria-label={`Toggle ${item.label} menu`}
+                      >
+                        <ChevronDown
+                          size={16}
+                          className={`transform transition-transform ${openDropdown === item.href ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                    </div>
+
+                    {openDropdown === item.href && (
+                      <div className="bg-muted-light rounded">
+                        {item.submenu.map((subitem) => (
+                          <Link
+                            key={subitem.href}
+                            href={subitem.href}
+                            className="block px-8 py-2 text-sm text-foreground hover:text-primary transition-colors"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {subitem.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             ))}
