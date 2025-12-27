@@ -1,140 +1,126 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
+import Link from "next/link"
 import HeroSection from "@/components/hero-section"
-import ProjectCard from "@/components/project-card"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import type { ProjectStatus } from "./data"
+import { projects } from "./data"
 
-// Sample project data - replace with real data from database
-const allProjects = [
-  {
-    id: "1",
-    title: "Oil & Gas Pipeline Installation",
-    category: "Infrastructure",
-    image: "/oil-gas-pipeline-industrial-construction.jpg",
-    description: "Large-scale pipeline installation project for upstream operations",
-  },
-  {
-    id: "2",
-    title: "Processing Facility Construction",
-    category: "Construction",
-    image: "/industrial-processing-facility-construction.jpg",
-    description: "Complete construction and commissioning of processing facility",
-  },
-  {
-    id: "3",
-    title: "Equipment Installation & Testing",
-    category: "Installation",
-    image: "/industrial-equipment-installation-testing.jpg",
-    description: "Specialized equipment installation with comprehensive testing protocols",
-  },
-  {
-    id: "4",
-    title: "Offshore Platform Development",
-    category: "Infrastructure",
-    image: "/oil-gas-pipeline-industrial-construction.jpg",
-    description: "Comprehensive offshore platform engineering and installation",
-  },
-  {
-    id: "5",
-    title: "Refinery Upgrade Project",
-    category: "Construction",
-    image: "/industrial-processing-facility-construction.jpg",
-    description: "Major refinery modernization and equipment upgrade",
-  },
-  {
-    id: "6",
-    title: "Storage Tank Installation",
-    category: "Installation",
-    image: "/industrial-equipment-installation-testing.jpg",
-    description: "Large-capacity storage tank installation and testing",
-  },
-  {
-    id: "7",
-    title: "Power Generation Facility",
-    category: "Infrastructure",
-    image: "/industrial-engineering-facility-oil-gas.jpg",
-    description: "Complete power generation facility design and construction",
-  },
-  {
-    id: "8",
-    title: "Maintenance & Retrofit Services",
-    category: "Maintenance",
-    image: "/oil-gas-pipeline-industrial-construction.jpg",
-    description: "Comprehensive maintenance and retrofit of existing infrastructure",
-  },
-  {
-    id: "9",
-    title: "Environmental Remediation",
-    category: "Environmental",
-    image: "/industrial-processing-facility-construction.jpg",
-    description: "Environmental assessment and remediation project",
-  },
-]
+const statusFilters: Array<"All" | ProjectStatus> = ["All", "Completed", "In progress"]
 
-const categories = ["All", "Infrastructure", "Construction", "Installation", "Maintenance", "Environmental"]
+const statusStyles: Record<ProjectStatus, string> = {
+  Completed: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  "In progress": "bg-amber-50 text-amber-800 border-amber-200",
+}
 
 export default function ProjectsPage() {
-  const [selectedCategory, setSelectedCategory] = useState("All")
+  const [statusFilter, setStatusFilter] = useState<(typeof statusFilters)[number]>("All")
 
-  const filteredProjects =
-    selectedCategory === "All" ? allProjects : allProjects.filter((project) => project.category === selectedCategory)
+  const filteredProjects = useMemo(
+    () => (statusFilter === "All" ? projects : projects.filter((project) => project.status === statusFilter)),
+    [statusFilter],
+  )
+
+  const stats = useMemo(
+    () => [
+      { label: "Total Projects", value: projects.length },
+      { label: "Completed", value: projects.filter((project) => project.status === "Completed").length },
+      { label: "In Progress", value: projects.filter((project) => project.status === "In progress").length },
+    ],
+    [],
+  )
 
   return (
     <>
-      {/* Hero Section */}
       <HeroSection
-        title="Our Projects"
-        subtitle="Showcasing our expertise across diverse engineering and construction projects"
+        title="Major Projects Reference"
+        subtitle="IPETS Engineering team portfolio across commissioning, supply, instrumentation, and EPC support."
         backgroundImage="/industrial-engineering-facility-oil-gas.jpg"
       />
 
-      {/* Projects Section */}
       <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Category Filter */}
-          <div className="mb-12">
-            <h2 className="text-2xl font-bold mb-6">Filter by Category</h2>
-            <div className="flex flex-wrap gap-3">
-              {categories.map((category) => (
-                <Button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  variant={selectedCategory === category ? "default" : "outline"}
-                  className={selectedCategory === category ? "bg-primary text-white" : ""}
-                >
-                  {category}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.id} {...project} />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="p-6 bg-muted-light border border-border rounded-lg shadow-sm">
+                <p className="text-sm text-foreground/60">{stat.label}</p>
+                <p className="text-3xl font-bold mt-2">{stat.value}</p>
+              </div>
             ))}
           </div>
 
-          {/* Empty State */}
-          {filteredProjects.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-lg text-foreground/70">No projects found in this category.</p>
+          <div className="space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h2 className="text-2xl font-bold">Project Reference List</h2>
+                <p className="text-foreground/70">
+                  Replacing sample data with the current IPETS Engineering major project references.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {statusFilters.map((filter) => (
+                  <Button
+                    key={filter}
+                    size="sm"
+                    variant={statusFilter === filter ? "default" : "outline"}
+                    onClick={() => setStatusFilter(filter)}
+                  >
+                    {filter}
+                  </Button>
+                ))}
+              </div>
             </div>
-          )}
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-muted-light">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Have a Project in Mind?</h2>
-          <p className="text-lg text-foreground/70 mb-8">
-            Contact our team to discuss your engineering requirements and project scope.
-          </p>
-          <Button size="lg" className="bg-primary hover:bg-primary-dark text-white">
-            Contact Us
-          </Button>
+            <div className="bg-muted-light border border-border rounded-lg shadow-sm">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-12">#</TableHead>
+                    <TableHead>Project Name</TableHead>
+                    <TableHead>Client / End-user</TableHead>
+                    <TableHead>Oversea Partner</TableHead>
+                    <TableHead className="whitespace-normal">Service / Application</TableHead>
+                    <TableHead>Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredProjects.map((project) => (
+                    <TableRow key={project.id}>
+                      <TableCell className="font-semibold text-foreground">{project.id}</TableCell>
+                      <TableCell className="align-top">
+                        <div className="flex flex-col gap-1">
+                          <Link
+                            href={`/projects/${project.id}`}
+                            className="font-semibold text-primary hover:text-primary-dark hover:underline"
+                          >
+                            {project.title}
+                          </Link>
+                        </div>
+                      </TableCell>
+                      <TableCell className="align-top text-foreground/80">{project.client}</TableCell>
+                      <TableCell className="align-top text-foreground/80">{project.overseaPartner || "—"}</TableCell>
+                      <TableCell className="align-top whitespace-normal text-foreground/80">{project.service}</TableCell>
+                      <TableCell className="align-top">
+                        <Badge className={statusStyles[project.status]}>{project.status}</Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+              <p className="text-foreground/70">
+                Looking for more details? Select any project above or reach out to discuss similar work.
+              </p>
+              <Button asChild>
+                <Link href="/contact">Contact Us</Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
     </>
