@@ -1,207 +1,21 @@
 import HeroSection from "@/components/hero-section"
 import Link from "next/link"
-import { ArrowLeft, CheckCircle, Zap, Briefcase, Wrench, CheckCircleIcon, Truck, Cog } from "lucide-react"
+import Image from "next/image"
+import { ArrowLeft } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import ProjectCard from "@/components/project-card"
+import type { ProjectStatus } from "../../projects/data"
+import { projects } from "../../projects/data"
 
-const servicesData = {
-  "engineering-services": {
-    title: "Engineering Services",
-    icon: Zap,
-    description:
-      "Comprehensive engineering design from Front-End Engineering Design (FEED) to Detailed Engineering Design (DED). Our team provides technical solutions for complex projects.",
-    fullDescription:
-      "Ipets Engineering provides world-class engineering services covering the entire spectrum of project development. From initial concept through detailed design, we deliver innovative solutions tailored to your specific requirements.",
-    features: [
-      "FEED and DED services",
-      "3D modeling and simulation",
-      "Technical specifications",
-      "As-built documentation",
-      "CAD design and drafting",
-      "Feasibility studies",
-      "Technical reports and analysis",
-    ],
-    benefits: [
-      "Expert team with decades of experience",
-      "State-of-the-art design tools and software",
-      "Quality assurance at every stage",
-      "Timely delivery of designs",
-      "Cost-effective solutions",
-    ],
-    process: [
-      "Project requirements analysis",
-      "Preliminary design development",
-      "Detailed engineering design",
-      "Design review and optimization",
-      "Documentation and handover",
-    ],
-  },
-  "project-management": {
-    title: "Project Management",
-    icon: Briefcase,
-    description:
-      "End-to-end project management ensuring timely delivery, budget control, and quality assurance. We manage all aspects of your project lifecycle.",
-    fullDescription:
-      "Our project management services ensure your projects are delivered on time, within budget, and to the highest quality standards. We provide comprehensive oversight from planning through completion.",
-    features: [
-      "Project planning and scheduling",
-      "Budget management",
-      "Risk management",
-      "Stakeholder communication",
-      "Progress monitoring and reporting",
-      "Change management",
-      "Quality control",
-    ],
-    benefits: [
-      "Reduced project risks",
-      "Better budget control",
-      "Improved stakeholder satisfaction",
-      "Faster project completion",
-      "Enhanced quality outcomes",
-    ],
-    process: [
-      "Project initiation and planning",
-      "Resource allocation",
-      "Schedule development",
-      "Budget planning",
-      "Execution and monitoring",
-      "Closure and handover",
-    ],
-  },
-  "construction-installation": {
-    title: "Construction & Installation",
-    icon: Wrench,
-    description:
-      "Professional construction and installation services with experienced teams and modern equipment. We ensure quality execution and safety compliance.",
-    fullDescription:
-      "We deliver high-quality construction and installation services with a strong focus on safety, quality, and efficiency. Our experienced teams use modern equipment and proven methodologies.",
-    features: [
-      "Civil works",
-      "Structural installation",
-      "Mechanical installation",
-      "Quality assurance",
-      "Safety management",
-      "Equipment procurement",
-      "Site supervision",
-    ],
-    benefits: [
-      "Experienced construction teams",
-      "Modern equipment and tools",
-      "Safety-first approach",
-      "Quality workmanship",
-      "On-time project delivery",
-    ],
-    process: [
-      "Site preparation",
-      "Material procurement",
-      "Construction execution",
-      "Quality inspections",
-      "Safety compliance checks",
-      "Project handover",
-    ],
-  },
-  "commissioning-services": {
-    title: "Commissioning Services",
-    icon: CheckCircleIcon,
-    description:
-      "Complete commissioning and completion services to ensure all systems operate as designed. We provide comprehensive testing and handover support.",
-    fullDescription:
-      "Our commissioning services ensure that all systems and equipment are properly tested, verified, and ready for operation. We provide comprehensive support throughout the commissioning process.",
-    features: [
-      "System testing",
-      "Performance verification",
-      "Operator training",
-      "Documentation handover",
-      "Pre-commissioning checks",
-      "Performance optimization",
-      "Troubleshooting support",
-    ],
-    benefits: [
-      "Ensures system reliability",
-      "Reduces operational issues",
-      "Trained operators",
-      "Complete documentation",
-      "Smooth project handover",
-    ],
-    process: [
-      "Pre-commissioning planning",
-      "System checks and tests",
-      "Performance verification",
-      "Operator training",
-      "Documentation preparation",
-      "Final handover",
-    ],
-  },
-  "procurement-services": {
-    title: "Procurement Services",
-    icon: Truck,
-    description:
-      "Strategic procurement and supply chain management to ensure timely delivery of quality materials and equipment at competitive prices.",
-    fullDescription:
-      "We provide comprehensive procurement services including vendor selection, quality assurance, and logistics management to ensure timely delivery of materials and equipment.",
-    features: [
-      "Vendor selection",
-      "Quality assurance",
-      "Logistics management",
-      "Cost optimization",
-      "Contract negotiation",
-      "Supplier management",
-      "Inventory control",
-    ],
-    benefits: [
-      "Competitive pricing",
-      "Quality materials",
-      "Timely delivery",
-      "Reduced procurement costs",
-      "Reliable suppliers",
-    ],
-    process: [
-      "Requirements definition",
-      "Vendor evaluation",
-      "Quotation analysis",
-      "Contract negotiation",
-      "Order placement",
-      "Delivery coordination",
-      "Quality inspection",
-    ],
-  },
-  "maintenance-services": {
-    title: "Maintenance Services",
-    icon: Cog,
-    description:
-      "Operation and maintenance support to keep your facilities running efficiently. We provide preventive and corrective maintenance services.",
-    fullDescription:
-      "Our maintenance services keep your facilities operating at peak efficiency. We provide both preventive maintenance to avoid problems and corrective maintenance to address issues quickly.",
-    features: [
-      "Preventive maintenance",
-      "Corrective maintenance",
-      "Equipment monitoring",
-      "Spare parts management",
-      "24/7 emergency support",
-      "Maintenance planning",
-      "Performance optimization",
-    ],
-    benefits: [
-      "Reduced downtime",
-      "Extended equipment life",
-      "Lower maintenance costs",
-      "Improved reliability",
-      "Emergency support available",
-    ],
-    process: [
-      "Maintenance planning",
-      "Regular inspections",
-      "Preventive maintenance",
-      "Issue identification",
-      "Corrective actions",
-      "Performance monitoring",
-      "Continuous improvement",
-    ],
-  },
+const statusStyles: Record<ProjectStatus, string> = {
+  Completed: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  "In progress": "bg-amber-50 text-amber-800 border-amber-200",
 }
 
-type ServiceKey = keyof typeof servicesData
-
-export default function ServiceDetailPage({ params }: { params: { id: string } }) {
-  const service = servicesData[params.id as ServiceKey]
+export default async function ServiceDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const service = projects.find((project) => project.id === id)
 
   if (!service) {
     return (
@@ -216,18 +30,14 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
     )
   }
 
-  const Icon = service.icon
-
   return (
     <>
-      {/* Hero Section */}
       <HeroSection
         title={service.title}
-        subtitle="Detailed service information and capabilities"
+        subtitle="Full details drawn from the provided service/application list"
         backgroundImage="/industrial-processing-facility-construction.jpg"
       />
 
-      {/* Breadcrumb */}
       <section className="bg-background border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center gap-2 text-sm">
@@ -241,85 +51,109 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
         </div>
       </section>
 
-      {/* Service Overview */}
       <section className="py-16 md:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <div className="md:col-span-2">
-              <div className="flex items-start gap-4 mb-6">
-                <Icon className="text-primary flex-shrink-0" size={40} />
-                <div>
-                  <h1 className="text-3xl md:text-4xl font-bold mb-4">{service.title}</h1>
-                  <p className="text-lg text-foreground/80">{service.fullDescription}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 space-y-6">
+              <div className="space-y-3">
+                <Badge className={statusStyles[service.status]}>{service.status}</Badge>
+                <h1 className="text-3xl md:text-4xl font-bold">{service.title}</h1>
+                <p className="text-lg text-foreground/80">{service.service}</p>
+              </div>
+
+              <div className="p-6 bg-muted-light border border-border rounded-lg space-y-3">
+                <h2 className="text-xl font-bold">Service / Application</h2>
+                <p className="text-foreground/80 leading-relaxed">{service.service}</p>
+              </div>
+
+              {service.gallery && service.gallery.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="text-lg font-semibold">Project Gallery</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {service.gallery.map((src, idx) => (
+                      <div key={src} className="relative h-56 rounded-lg overflow-hidden border border-border">
+                        <Image
+                          src={src || "/placeholder.jpg"}
+                          alt={`${service.title} image ${idx + 1}`}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
+              )}
+
+              <div className="p-6 bg-background border border-border rounded-lg">
+                <h3 className="text-lg font-semibold mb-3">Engagement Summary</h3>
+                <ul className="space-y-3 text-foreground/80">
+                  <li>
+                    Client / End-user: <span className="font-semibold text-foreground">{service.client}</span>
+                  </li>
+                  <li>
+                    Oversea partner: <span className="font-semibold">{service.overseaPartner || "Not specified"}</span>
+                  </li>
+                  <li>
+                    Status: <Badge className={statusStyles[service.status]}>{service.status}</Badge>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="lg:col-span-1">
+              <div className="bg-muted-light border border-border rounded-lg p-6 space-y-4">
+                <h3 className="text-lg font-bold">Project Snapshot</h3>
+                <dl className="space-y-3 text-sm">
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-foreground/60">Client / End-user</dt>
+                    <dd className="font-semibold text-right">{service.client}</dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-foreground/60">Oversea Partner</dt>
+                    <dd className="font-semibold text-right">{service.overseaPartner || "—"}</dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-foreground/60">Status</dt>
+                    <dd>
+                      <Badge className={statusStyles[service.status]}>{service.status}</Badge>
+                    </dd>
+                  </div>
+                </dl>
+                <Button asChild className="w-full">
+                  <Link href="/contact">Discuss a similar service</Link>
+                </Button>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Features */}
-      <section className="py-16 md:py-24 bg-muted-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-12">Key Features</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {service.features.map((feature, index) => (
-              <div key={index} className="flex items-start gap-4 p-6 bg-background rounded-lg border border-border">
-                <CheckCircle className="text-primary flex-shrink-0 mt-1" size={24} />
-                <span className="text-foreground">{feature}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-12">Benefits</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {service.benefits.map((benefit, index) => (
-              <div key={index} className="p-6 bg-muted-light rounded-lg border border-border">
-                <div className="flex items-start gap-3">
-                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
-                  <p className="text-foreground">{benefit}</p>
+          {projects.length > 1 && (
+            <div className="mt-12 space-y-4">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                  <h2 className="text-2xl font-bold">More from the list</h2>
+                  <p className="text-foreground/70">Explore other services you provided.</p>
                 </div>
+                <Button asChild variant="outline">
+                  <Link href="/services">Back to all services</Link>
+                </Button>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="py-16 md:py-24 bg-muted-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-12">Our Process</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {service.process.map((step, index) => (
-              <div key={index} className="relative">
-                <div className="p-6 bg-background rounded-lg border border-border">
-                  <div className="text-3xl font-bold text-primary mb-3">{String(index + 1).padStart(2, "0")}</div>
-                  <p className="text-foreground font-medium">{step}</p>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {projects
+                  .filter((project) => project.id !== service.id)
+                  .slice(0, 3)
+                  .map((item) => (
+                    <ProjectCard
+                      key={item.id}
+                      id={item.id}
+                      title={item.title}
+                      category={item.status}
+                      description={item.service}
+                      image={item.image}
+                    />
+                  ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-primary text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Get Started?</h2>
-          <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
-            Contact us today to discuss how our {service.title.toLowerCase()} can benefit your project.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
-          >
-            Contact Us
-          </Link>
+            </div>
+          )}
         </div>
       </section>
     </>
