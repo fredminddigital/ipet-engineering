@@ -16,18 +16,19 @@ export default function Navigation() {
   const navItems = [
     { label: "Home", href: "/" },
     { label: "Who We Are", href: "/who-we-are" },
-    {
-      label: "Our Services",
-      href: "/services",
-      submenu: [
-        { label: "Engineering Services", href: "/services/engineering-services" },
-        { label: "Project Management", href: "/services/project-management" },
-        { label: "Construction & Installation", href: "/services/construction-installation" },
-        { label: "Commissioning Services", href: "/services/commissioning-services" },
-        { label: "Procurement Services", href: "/services/procurement-services" },
-        { label: "Maintenance Services", href: "/services/maintenance-services" },
-      ],
-    },
+    { label: "Our Services", href: "/services" },
+    // {
+    //   label: "Our Services",
+    //   href: "/services",
+    //   submenu: [
+    //     { label: "Engineering Services", href: "/services/engineering-services" },
+    //     { label: "Project Management", href: "/services/project-management" },
+    //     { label: "Construction & Installation", href: "/services/construction-installation" },
+    //     { label: "Commissioning Services", href: "/services/commissioning-services" },
+    //     { label: "Procurement Services", href: "/services/procurement-services" },
+    //     { label: "Maintenance Services", href: "/services/maintenance-services" },
+    //   ],
+    // },
     {
       label: "Projects",
       href: "/projects",
