@@ -24,7 +24,7 @@ export default function ContactPage() {
     {
       icon: Phone,
       title: "Phone",
-      value: "+234 803 530 2591",
+      value: "+234 803 530 ",
       link: "tel:+2348035302591",
     },
     {
