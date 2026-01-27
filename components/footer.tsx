@@ -24,10 +24,15 @@ export default function Footer() {
               <span className="font-bold text-lg">Ipets Engineering</span>
             </Link>
             <p className="text-sm text-gray-300 mb-4">
-              Professional engineering solutions for oil & gas, construction, and industrial projects.
+             e offering excellent customer satisfaction and 
+competitive services. IPETS is known  for  safe and quality delivery in the 
+areas of engineering, project management, procurement, installation and 
+commissioning with strong partnership and support of major original 
+equipment manufacturer (OEM). Our valued customers are the oil & gas,  
+petrochemical, power and construction sectors
             </p>
             <a
-              href="mailto:info@ipetsengineering.com"
+              href="mailto:info@ipets-enginering.com"
               className="text-accent hover:text-primary transition-colors text-sm"
             >
               info@ipetsengineering.com
@@ -116,7 +121,7 @@ export default function Footer() {
               >
                 <Instagram size={20} />
               </a>
-              <a href="mailto:info@ipetsengineering.com" className="hover:text-accent transition-colors">
+              <a href="mailto:info@ipets-enginering.com" className="hover:text-accent transition-colors">
                 <Mail size={20} />
               </a>
             </div>
