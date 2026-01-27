@@ -22,10 +22,10 @@ export default function ContactPage() {
       link: "mailto:info@ipets-enginering.com ",
     },
     {
-      icon: Phone,
-      title: "Phone",
-      value: "+2349050095681",
-      link: "tel:+2349050095681",
+      icon: MapPin,
+      title: "Address",
+      value: " ⁠5 owodunni street off Toyin street ikeja Lagos",
+      link: "https://www.google.com/maps/place/5+Owodunni+St,+Allen,+Lagos+101233,+Lagos/@6.5998613,3.347761,17z/data=!3m1!4b1!4m6!3m5!1s0x103b92306d8241f1:0x455724af4644b11f!8m2!3d6.599856!4d3.3503359!16s%2Fg%2F11fx0_jljg?entry=ttu&g_ep=EgoyMDI2MDEyMS4wIKXMDSoASAFQAw%3D%3D",
     },
     {
       icon: MapPin,
