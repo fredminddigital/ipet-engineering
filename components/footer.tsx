@@ -24,12 +24,10 @@ export default function Footer() {
               <span className="font-bold text-lg">Ipets Engineering</span>
             </Link>
             <p className="text-sm text-gray-300 mb-4">
-             e offering excellent customer satisfaction and 
-competitive services. IPETS is known  for  safe and quality delivery in the 
+          IPETS offers safe and quality delivery in the 
 areas of engineering, project management, procurement, installation and 
 commissioning with strong partnership and support of major original 
-equipment manufacturer (OEM). Our valued customers are the oil & gas,  
-petrochemical, power and construction sectors
+equipment manufacturer (OEM).
             </p>
             <a
               href="mailto:info@ipets-enginering.com"
