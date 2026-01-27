@@ -19,13 +19,13 @@ export default function ContactPage() {
       icon: Mail,
       title: "Email",
       value: "Info@ipets-engineering.com",
-      link: "mailto:Info@ipets-engineering.com",
+      link: "mailto:info@ipets-enginering.com ",
     },
     {
       icon: Phone,
       title: "Phone",
-      value: "+234 803 530 ",
-      link: "tel:+2348035302591",
+      value: "+2349050095681",
+      link: "tel:+2349050095681",
     },
     {
       icon: MapPin,
