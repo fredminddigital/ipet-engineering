@@ -30,8 +30,8 @@ export default function ContactPage() {
     {
       icon: MapPin,
       title: "Address",
-      value: "21 Ookshore Gallery Castle Rock Road, Osapa, 140/141 Lekki–Epe Expressway, Lagos",
-      link: "https://maps.google.com/?q=21+Ookshore+Gallery+Castle+Rock+Road+Osapa+Lagos",
+      value: "Plot 9/10 Oniru Chieftaincy  Estate Victoria Island Lagos",
+      link: "https://www.google.com/maps/place/Four+Points+by+Sheraton+Lagos/@6.433655,3.4407243,17z/data=!4m10!3m9!1s0x103bf519368e6f1b:0x3a1eed0bbc0fd9c8!5m3!1s2026-02-03!4m1!1i2!8m2!3d6.4336497!4d3.4432992!16s%2Fm%2F0gmcp1k?entry=ttu&g_ep=EgoyMDI2MDEyMS4wIKXMDSoASAFQAw%3D%3D",
     },
     {
       icon: Clock,
