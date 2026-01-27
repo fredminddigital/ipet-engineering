@@ -23,6 +23,8 @@ export default function RootLayout({
       <body className={`${figTree.className} bg-background text-foreground`}>
         <Navigation />
         <main>{children}</main>
+         {children}
+  <WhatsAppFloat />
         <Footer />
       </body>
     </html>
