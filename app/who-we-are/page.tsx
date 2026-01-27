@@ -155,13 +155,19 @@ const [isModalOpen, setIsModalOpen] = useState(false)
             <div className="bg-background p-10 rounded-2xl shadow-lg border border-border">
               <h3 className="text-2xl font-bold mb-5 text-primary">Our Mission</h3>
               <p className="text-foreground/80 leading-relaxed">
-                To deliver innovative, reliable, and sustainable engineering solutions that create lasting value for our clients, employees, and communities while maintaining the highest standards of safety and operational efficiency.
+              To  offer safe and integrated  engineering and technical services in 
+project management, maintenance,  turnaround, electrical, mechanical 
+civil, instrumentation, controls and facility upgrade to our  esteemed 
+customers in the oil & gas,  petrochemical, power and construction 
+sectors. 
               </p>
             </div>
             <div className="bg-background p-10 rounded-2xl shadow-lg border border-border">
               <h3 className="text-2xl font-bold mb-5 text-primary">Our Vision</h3>
               <p className="text-foreground/80 leading-relaxed">
-                To be globally recognized as a leader in engineering excellence in the energy sector, known for quality, innovation, and contributing to sustainable development across emerging markets.
+              To be the premier choice engineering and project services 
+provider offering excellent customer satisfaction and 
+competitive services safely.
               </p>
             </div>
           </div>
