@@ -4,6 +4,8 @@ import { Figtree as FigTree } from "next/font/google"
 import "./globals.css"
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
+import WhatsAppFloat from "@/components/WhatsAppFloat"
+
 
 const figTree = FigTree({ subsets: ["latin"] })
 
